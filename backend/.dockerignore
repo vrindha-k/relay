@@ -4,3 +4,5 @@
 !alembic.ini
 !migrations/
 **/__pycache__
+!tests/
+!pyproject.toml

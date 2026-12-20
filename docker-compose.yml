@@ -36,6 +36,7 @@ services:
       FAILURES:
       COOLDOWN:
       RETRIES:
+      TRACE_CONSOLE:
       CACHE_TTL:
       PRIMARY_MODEL:
       PRIMARY_INPUT:
