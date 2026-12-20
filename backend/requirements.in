@@ -1,0 +1,15 @@
+fastapi
+uvicorn
+sqlalchemy
+alembic
+psycopg[binary]
+redis
+fakeredis[lua]
+prometheus-client
+opentelemetry-sdk
+pytest
+pytest-asyncio
+httpx
+ruff
+locust
+pydantic

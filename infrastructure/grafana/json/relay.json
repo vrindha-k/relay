@@ -1,0 +1,315 @@
+{
+  "title": "Relay · Gateway",
+  "uid": "gateway",
+  "schemaVersion": 39,
+  "refresh": "5s",
+  "time": {
+    "from": "now-15m",
+    "to": "now"
+  },
+  "panels": [
+    {
+      "title": "Throughput",
+      "type": "timeseries",
+      "id": 1,
+      "datasource": {
+        "uid": "relay",
+        "type": "prometheus"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "reqps"
+        }
+      },
+      "gridPos": {
+        "w": 12,
+        "h": 8,
+        "x": 0,
+        "y": 0
+      },
+      "targets": [
+        {
+          "expr": "sum by(status) (rate(relay_requests_total[1m]))",
+          "refId": "A"
+        }
+      ]
+    },
+    {
+      "title": "Gateway latency",
+      "type": "timeseries",
+      "id": 2,
+      "datasource": {
+        "uid": "relay",
+        "type": "prometheus"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s"
+        }
+      },
+      "gridPos": {
+        "w": 12,
+        "h": 8,
+        "x": 12,
+        "y": 0
+      },
+      "targets": [
+        {
+          "expr": "histogram_quantile(0.50, sum by(le)(rate(relay_latency_seconds_bucket[1m])))",
+          "refId": "A",
+          "legendFormat": "p50"
+        },
+        {
+          "expr": "histogram_quantile(0.95, sum by(le)(rate(relay_latency_seconds_bucket[1m])))",
+          "refId": "B",
+          "legendFormat": "p95"
+        },
+        {
+          "expr": "histogram_quantile(0.99, sum by(le)(rate(relay_latency_seconds_bucket[1m])))",
+          "refId": "C",
+          "legendFormat": "p99"
+        }
+      ]
+    },
+    {
+      "title": "Provider calls",
+      "type": "timeseries",
+      "id": 3,
+      "datasource": {
+        "uid": "relay",
+        "type": "prometheus"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "reqps"
+        }
+      },
+      "gridPos": {
+        "w": 12,
+        "h": 8,
+        "x": 0,
+        "y": 8
+      },
+      "targets": [
+        {
+          "expr": "sum by(provider,status)(rate(relay_provider_seconds_count[1m]))",
+          "refId": "A"
+        }
+      ]
+    },
+    {
+      "title": "Mean overhead",
+      "type": "timeseries",
+      "id": 4,
+      "datasource": {
+        "uid": "relay",
+        "type": "prometheus"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s"
+        }
+      },
+      "gridPos": {
+        "w": 12,
+        "h": 8,
+        "x": 12,
+        "y": 8
+      },
+      "targets": [
+        {
+          "expr": "rate(relay_overhead_seconds_sum[1m])/rate(relay_overhead_seconds_count[1m])",
+          "refId": "A"
+        }
+      ]
+    },
+    {
+      "title": "Resilience · last 5 min",
+      "type": "timeseries",
+      "id": 5,
+      "datasource": {
+        "uid": "relay",
+        "type": "prometheus"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        }
+      },
+      "gridPos": {
+        "w": 12,
+        "h": 8,
+        "x": 0,
+        "y": 16
+      },
+      "targets": [
+        {
+          "expr": "increase(relay_retries_total[5m])",
+          "refId": "A",
+          "legendFormat": "Retries"
+        },
+        {
+          "expr": "increase(relay_failovers_total[5m])",
+          "refId": "B",
+          "legendFormat": "Failovers"
+        }
+      ]
+    },
+    {
+      "title": "Circuit · closed 0 / probe 1 / open 2",
+      "type": "timeseries",
+      "id": 6,
+      "datasource": {
+        "uid": "relay",
+        "type": "prometheus"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        }
+      },
+      "gridPos": {
+        "w": 12,
+        "h": 8,
+        "x": 12,
+        "y": 16
+      },
+      "targets": [
+        {
+          "expr": "relay_breaker",
+          "refId": "A"
+        }
+      ]
+    },
+    {
+      "title": "Tokens · last 5 min",
+      "type": "timeseries",
+      "id": 7,
+      "datasource": {
+        "uid": "relay",
+        "type": "prometheus"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        }
+      },
+      "gridPos": {
+        "w": 12,
+        "h": 8,
+        "x": 0,
+        "y": 24
+      },
+      "targets": [
+        {
+          "expr": "increase(relay_tokens_total[5m])",
+          "refId": "A"
+        }
+      ]
+    },
+    {
+      "title": "Estimated cost · last 5 min",
+      "type": "timeseries",
+      "id": 8,
+      "datasource": {
+        "uid": "relay",
+        "type": "prometheus"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "currencyUSD"
+        }
+      },
+      "gridPos": {
+        "w": 12,
+        "h": 8,
+        "x": 12,
+        "y": 24
+      },
+      "targets": [
+        {
+          "expr": "increase(relay_cost_usd_total[5m])",
+          "refId": "A"
+        }
+      ]
+    },
+    {
+      "title": "Cache · last 5 min",
+      "type": "timeseries",
+      "id": 9,
+      "datasource": {
+        "uid": "relay",
+        "type": "prometheus"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        }
+      },
+      "gridPos": {
+        "w": 12,
+        "h": 8,
+        "x": 0,
+        "y": 32
+      },
+      "targets": [
+        {
+          "expr": "sum by(cache)(increase(relay_requests_total[5m]))",
+          "refId": "A"
+        }
+      ]
+    },
+    {
+      "title": "Rejections · last 5 min",
+      "type": "timeseries",
+      "id": 10,
+      "datasource": {
+        "uid": "relay",
+        "type": "prometheus"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        }
+      },
+      "gridPos": {
+        "w": 12,
+        "h": 8,
+        "x": 12,
+        "y": 32
+      },
+      "targets": [
+        {
+          "expr": "increase(relay_rejections_total[5m])",
+          "refId": "A"
+        }
+      ]
+    },
+    {
+      "title": "Provider p95",
+      "type": "timeseries",
+      "id": 11,
+      "datasource": {
+        "uid": "relay",
+        "type": "prometheus"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s"
+        }
+      },
+      "gridPos": {
+        "w": 12,
+        "h": 8,
+        "x": 0,
+        "y": 40
+      },
+      "targets": [
+        {
+          "expr": "histogram_quantile(0.95, sum by(le,provider)(rate(relay_provider_seconds_bucket[1m])))",
+          "refId": "A"
+        }
+      ]
+    }
+  ]
+}

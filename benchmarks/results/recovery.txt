@@ -1,0 +1,1 @@
+2.328 seconds from restore to first completed primary response.
